@@ -1,0 +1,6 @@
+{
+  "name": "MagicTunnel",
+  "description": "DNS-туннель (VPN) с быстрым переключением между MagicDNS, GeoHide, DNS-AI и Cloudflare, мониторингом скорости и автоматическим переключением при нагрузке.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

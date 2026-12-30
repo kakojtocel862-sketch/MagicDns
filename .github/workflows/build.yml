@@ -25,11 +25,26 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Restore debug keystore
+      - name: Prepare debug keystore
         run: |
-          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+          if [ -f debug.keystore ]; then
+            echo "debug.keystore уже существует — используем его."
+          elif [ -s debug.keystore.base64 ]; then
+            echo "Восстанавливаем debug.keystore из debug.keystore.base64..."
             base64 -d debug.keystore.base64 > debug.keystore
+          else
+            echo "Генерируем debug.keystore через keytool..."
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
           fi
+          ls -l debug.keystore
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
